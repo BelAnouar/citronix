@@ -1,108 +1,91 @@
-# Citronix - Lemon Farm Management Application
+# Citronix — Lemon Farm Management API
 
-## Project Overview
+A Spring Boot REST API for managing lemon-farm operations, including farms, fields, trees, harvests, and sales.
 
-Citronix is a comprehensive Spring Boot-based application designed to streamline the management of lemon farms. The application helps farmers track and manage their farm operations, including farm, field, tree, harvest, and sales management.
+## Overview
 
-### Key Features
+Citronix models the main activities of a lemon farm and applies business rules to keep farm, field, tree, harvest, and sales data consistent. The codebase follows a layered backend structure.
 
-- **Farm Management**
-    - Create, modify, and view farm details
-    - Supports multi-criteria search
-    - Manage farm properties like name, location, area, and creation date
+## Features
 
-- **Field Management**
-    - Associate fields with farms
-    - Enforce field area constraints
-    - Maximum of 10 fields per farm
-    - Minimum field size: 0.1 hectares
-    - Maximum field size: 50% of farm area
+- **Farm management:** create, update, retrieve, and search farms.
+- **Field management:** associate fields with farms and validate field-area constraints.
+- **Tree management:** record planting dates and calculate expected productivity by tree age.
+- **Harvest management:** record seasonal harvests and harvest quantities.
+- **Sales management:** record sales and calculate revenue from quantity and unit price.
 
-- **Tree Management**
-    - Track tree details including planting date and age
-    - Productivity calculation based on tree age:
-        * Young trees (< 3 years): 2.5 kg/season
-        * Mature trees (3-10 years): 12 kg/season
-        * Old trees (> 10 years): 20 kg/season
-    - Planting period: March to May
-    - Maximum tree productivity: 20 years
+## Technology Stack
 
-- **Harvest Management**
-    - Track seasonal harvests (Winter, Spring, Summer, Autumn)
-    - One harvest per season
-    - Record harvest date and total quantity
-    - Track harvest details per tree
+| Area | Technologies |
+|---|---|
+| Language | Java 21 |
+| Backend | Spring Boot 3.3.5, Spring Web |
+| Persistence | Spring Data JPA, PostgreSQL |
+| Validation | Spring Boot Validation |
+| Mapping | MapStruct |
+| Boilerplate reduction | Lombok |
+| Testing | Spring Boot Test, JUnit, Mockito |
+| Build | Maven |
 
-- **Sales Management**
-    - Record sales with date, unit price, customer, and associated harvest
-    - Calculate revenue (quantity * unit price)
+## Architecture
 
-## Technical Requirements
+The application uses a layered structure:
 
-- **Backend Framework**: Spring Boot
-- **Architecture**: Layered (Controller, Service, Repository, Entity)
-- **Data Validation**: Spring annotations
-- **Testing**: JUnit and Mockito
-- **Additional Tools**:
-    - Lombok
-    - Builder Pattern
-    - MapStruct for DTO conversion
+- **Controller:** exposes HTTP endpoints.
+- **Service:** implements business rules and use cases.
+- **Repository:** handles persistence through Spring Data JPA.
+- **Entity / DTO / Mapper:** separates persistence models from API representations.
 
-## Prerequisites
+## Getting Started
 
-- Java 17+
-- Maven
-- PostgreSQL (or your preferred database)
+### Prerequisites
 
-## Setup Instructions
+- JDK 21
+- Maven 3.8+
+- PostgreSQL
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/yourusername/citronix.git
-   cd citronix
-   ```
+### Configure the database
 
-2. Configure database connection in `application.properties`
-   ```properties
-   spring.datasource.url=jdbc:postgresql://localhost:5432/citronix
-   spring.datasource.username=your_username
-   spring.datasource.password=your_password
-   ```
+Create a PostgreSQL database for the application, then configure the connection using environment variables or your local application configuration. Do not commit real credentials.
 
-3. Build the project
-   ```bash
-   mvn clean install
-   ```
+Example environment variables:
 
-4. Run the application
-   ```bash
-   mvn spring-boot:run
-   ```
+```properties
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/citronix
+SPRING_DATASOURCE_USERNAME=your_username
+SPRING_DATASOURCE_PASSWORD=your_password
+```
+
+### Build and run
+
+```bash
+git clone https://github.com/BelAnouar/citronix.git
+cd citronix
+./mvnw clean verify
+./mvnw spring-boot:run
+```
+
+On Windows, use `mvnw.cmd` instead of `./mvnw`.
+
+## Tests
+
+Run the test suite with:
+
+```bash
+./mvnw test
+```
 
 ## API Documentation
 
-- Swagger UI: [Endpoint to be added]
-- Postman Collection: [Link to be added]
+The README currently does not identify a verified OpenAPI/Swagger URL. Add the generated documentation URL here once it is confirmed.
 
+## Project Status
 
+This repository is a portfolio and learning project. Review the source and tests for the current implementation status; the feature list describes the documented domain scope and should not be interpreted as a production-readiness claim.
 
-## Testing
+## Author
 
-Run unit tests:
-```bash
-mvn test
-```
+**Anouar Belhassan** — Java / Spring Boot Developer
 
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## link jira 
-
-https://web-blog.atlassian.net/jira/software/c/projects/CIT/boards/7/backlog?issueParent=10128%2C10134%2C10140%2C10148%2C10155
-
-
+- GitHub: https://github.com/BelAnouar
+- LinkedIn: https://www.linkedin.com/in/anouar-belhassan
